@@ -192,4 +192,8 @@ document.querySelectorAll("[data-last]").forEach((el) => {
   const v = store.get("last", {})[el.dataset.last];
   if (v) { el.textContent = v; el.classList.add(v.toLowerCase()); }
 });
+if ($("#progress")) {
+  const n = document.querySelectorAll(".last .passed").length, all = document.querySelectorAll("[data-last]").length;
+  if (n) { $("#progress").textContent = `${n} of ${all} scenarios passed in this browser`; $("#progress").hidden = false; }
+}
 $("#clear")?.addEventListener("click", () => { store.set("last", {}); store.set("stops", []); location.reload(); });
