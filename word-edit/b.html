@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow">
+<title>Fill in a Word letter</title><link rel=icon href="data:,"><link rel=stylesheet href="../style.css"></head>
+<body><main class=sheet><a class=home href="../index.html">All scenarios</a><h1>Fill in a Word letter</h1><p class=intro>Replace each placeholder in the letter with its value.</p><nav class=sets aria-label="Data set"><span>The same function should pass with both sets of data.</span><a href="./index.html">Data set A</a><a href="./b.html" aria-current=page>Data set B</a></nav><table class=facts id=facts><tr><th scope=row>CUSTOMER_NAME</th><td>Jürgen Weiß</td></tr><tr><th scope=row>ORDER_NUMBER</th><td>00902</td></tr><tr><th scope=row>DELIVERY_DATE</th><td>2 April 2027</td></tr></table><details><summary>Values as JSON</summary><pre id=page-json>{&quot;CUSTOMER_NAME&quot;: &quot;J\u00fcrgen Wei\u00df&quot;, &quot;ORDER_NUMBER&quot;: &quot;00902&quot;, &quot;DELIVERY_DATE&quot;: &quot;2 April 2027&quot;}</pre><button class=quiet type=button data-copy=page-json>Copy JSON</button></details><h2>What to do</h2><ol class=steps><li>Download the file. <div class=files><a class=btn id="download-letter-docx" href="../files/word-edit/b/letter.docx" download="letter.docx">Download letter.docx</a></div></li><li>Run <code>fill_letter</code> on it.</li><li>Upload the file the function returned. <div class=field style="margin-top:10px"><label for=upload>Updated .docx file</label><input type=file id=upload accept=".docx"></div><button id=check-file type=button>Check file</button></li></ol><section id=result role=status hidden><h2 id=verdict></h2><p id=summary></p><ul id=checks></ul></section><h2>The function</h2><details><summary>Python for fill_letter</summary><pre id="code-fill_letter">import tempfile
+from pathlib import Path
+
+from docx import Document
+
+
+def fill_letter(file: Path, values: dict):
+    document = Document(str(file))
+    for paragraph in document.paragraphs:
+        text = paragraph.text
+        for name, value in values.items():
+            text = text.replace(f&quot;[{name}]&quot;, str(value))
+        if text != paragraph.text:
+            paragraph.text = text
+    out = Path(tempfile.mkdtemp()) / &quot;letter-filled.docx&quot;
+    document.save(str(out))
+    return out
+</pre><button class=quiet type=button data-copy="code-fill_letter">Copy code</button></details></main><script>window.SCENARIO={"upload": {"ext": "docx", "paragraphs": ["Dear Jürgen Weiß,", "Your order 00902 will arrive on 2 April 2027.", "Please quote 00902 if you contact us.", "Harbour Stationery"]}, "id": "word-edit-b"}</script><script src="../fflate.js"></script><script src="../app.js"></script></body></html>

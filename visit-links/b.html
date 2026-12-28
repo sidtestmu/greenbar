@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow">
+<title>Open every link in a list</title><link rel=icon href="data:,"><link rel=stylesheet href="../style.css"></head>
+<body><main class=sheet><a class=home href="../index.html">All scenarios</a><h1>Open every link in a list</h1><nav class=sets aria-label="Data set"><span>The same function should pass with both sets of data.</span><a href="./index.html">Data set A</a><a href="./b.html" aria-current=page>Data set B</a></nav><h2>What to do</h2><ol class=steps><li>Download the list of links. <div class=files><button id=download-links type=button>Download links.csv</button></div></li><li>Run <code>read_links</code> on the file to get the addresses.</li><li>Open each address and press <strong>Check in</strong> on that page.</li><li>Come back here and check your visits. <div class=files><button id=check-visits type=button>Check my visits</button></div></li></ol><section id=result role=status hidden><h2 id=verdict></h2><p id=summary></p><ul id=checks></ul></section><h2>The function</h2><details><summary>Python for read_links</summary><pre id="code-read_links">import csv
+from pathlib import Path
+
+
+def read_links(file: Path):
+    with open(file, newline=&quot;&quot;, encoding=&quot;utf-8-sig&quot;) as f:
+        links = [row[&quot;url&quot;] for row in csv.DictReader(f)]
+    return {&quot;links&quot;: links, &quot;count&quot;: len(links)}
+</pre><button class=quiet type=button data-copy="code-read_links">Copy code</button></details></main><script>window.SCENARIO={"stops": ["Library", "Station"], "id": "visit-links-b"}</script><script src="../fflate.js"></script><script src="../app.js"></script></body></html>

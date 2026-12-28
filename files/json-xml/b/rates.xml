@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rates>
+  <zone name="North">
+    <base>4</base>
+    <per_kg>1.5</per_kg>
+  </zone>
+  <zone name="South">
+    <base>3.5</base>
+    <per_kg>1.25</per_kg>
+  </zone>
+  <zone name="Islands">
+    <base>9</base>
+    <per_kg>2.75</per_kg>
+  </zone>
+</rates>

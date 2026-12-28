@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow">
+<title>Check what the app sends back</title><link rel=icon href="data:,"><link rel=stylesheet href="../style.css"></head>
+<body><main class=sheet><a class=home href="../index.html">All scenarios</a><h1>Check what the app sends back</h1><nav class=sets aria-label="Data set"><span>The same function should pass with both sets of data.</span><a href="./index.html">Data set A</a><a href="./b.html" aria-current=page>Data set B</a></nav><h2>What to do</h2><ol class=steps><li>Download the invoice lines. <div class=files><a class=btn id="download-invoice-lines-csv" href="../files/round-trip/b/invoice-lines.csv" download="invoice-lines.csv">Download invoice-lines.csv</a></div></li><li>Upload the file unchanged. The page adds a gross amount to each line, which takes about 5 seconds. <div class=field style="margin-top:10px"><label for=invoice-lines>invoice-lines.csv</label><input type=file id=invoice-lines accept=".csv"></div><button id=send type=button>Process file</button><p id=process-status role=status></p><button id=download-processed type=button hidden>Download invoice-lines-processed.csv</button></li><li>Run <code>check_processed</code> on both files. Gross should be net plus 20% tax.</li><li>Enter what the function returned.<div style="margin-top:14px"><form id=answers novalidate><div class=field><label for=correct>Is every gross amount correct?</label><small>Enter true or false.</small><input type=text id=correct name=correct autocomplete=off></div><div class=field><label for=wrong-ids>line_id of each wrong line</label><small>Separate with commas. Enter none if there aren&#x27;t any.</small><input type=text id=wrong-ids name=wrong-ids autocomplete=off></div><button id=check-answers type=submit>Check answers</button></form></div></li></ol><section id=result role=status hidden><h2 id=verdict></h2><p id=summary></p><ul id=checks></ul></section><h2>The function</h2><details><summary>Python for check_processed</summary><pre id="code-check_processed">import csv
+from pathlib import Path
+
+
+def check_processed(sent: Path, returned: Path, tax_percent: float):
+    def read(path):
+        with open(path, newline=&quot;&quot;, encoding=&quot;utf-8-sig&quot;) as f:
+            return {row[&quot;line_id&quot;]: row for row in csv.DictReader(f)}
+
+    before, after = read(sent), read(returned)
+    wrong = []
+    for line_id, row in before.items():
+        expected = round(float(row[&quot;net&quot;]) * (1 + float(tax_percent) / 100), 2)
+        actual = after.get(line_id, {}).get(&quot;gross&quot;)
+        if actual is None or abs(float(actual) - expected) &gt; 0.005:
+            wrong.append(line_id)
+    return {&quot;correct&quot;: not wrong, &quot;wrong_ids&quot;: &quot;, &quot;.join(wrong) or &quot;none&quot;}
+</pre><button class=quiet type=button data-copy="code-check_processed">Copy code</button></details></main><script>window.SCENARIO={"fields": [{"id": "correct", "label": "Is every gross amount correct?", "type": "bool", "answer": "false", "hint": "Enter true or false."}, {"id": "wrong-ids", "label": "line_id of each wrong line", "type": "list", "answer": "L02, L05", "hint": "Separate with commas. Enter none if there aren't any."}], "process": {"tax": 20, "wrong": ["L02", "L05"]}, "id": "round-trip-b"}</script><script src="../fflate.js"></script><script src="../app.js"></script></body></html>

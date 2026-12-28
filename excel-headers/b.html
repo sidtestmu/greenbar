@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow">
+<title>Match report headers to the page</title><link rel=icon href="data:,"><link rel=stylesheet href="../style.css"></head>
+<body><main class=sheet><a class=home href="../index.html">All scenarios</a><h1>Match report headers to the page</h1><p class=intro>Check that the report's headers match the headers of this table, in the same order.</p><nav class=sets aria-label="Data set"><span>The same function should pass with both sets of data.</span><a href="./index.html">Data set A</a><a href="./b.html" aria-current=page>Data set B</a></nav><div class=wide><table class=facts id=branch-table><thead><tr><th scope=col>Branch</th><th scope=col>Opened</th><th scope=col>Closed</th><th scope=col>Backlog</th><th scope=col>Owner</th></tr></thead><tbody><tr><td>Leeds</td><td>41</td><td>38</td><td>12</td><td>R. Shaw</td></tr><tr><td>York</td><td>29</td><td>31</td><td>4</td><td>M. Quist</td></tr><tr><td>Hull</td><td>18</td><td>11</td><td>16</td><td>T. Abara</td></tr></tbody></table></div><details><summary>Headers as JSON</summary><pre id=page-json>[&quot;Branch&quot;, &quot;Opened&quot;, &quot;Closed&quot;, &quot;Backlog&quot;, &quot;Owner&quot;]</pre><button class=quiet type=button data-copy=page-json>Copy JSON</button></details><h2>What to do</h2><ol class=steps><li>Download the file. <div class=files><a class=btn id="download-branch-report-xlsx" href="../files/excel-headers/b/branch-report.xlsx" download="branch-report.xlsx">Download branch-report.xlsx</a></div></li><li>Run <code>compare_headers</code> on it.</li><li>Enter what the function returned.<div style="margin-top:14px"><form id=answers novalidate><div class=field><label for=match>Do the headers match?</label><small>Enter true or false.</small><input type=text id=match name=match autocomplete=off></div><div class=field><label for=missing>On the page but not in the file</label><small>Separate with commas. Enter none if there aren&#x27;t any.</small><input type=text id=missing name=missing autocomplete=off></div><div class=field><label for=extra>In the file but not on the page</label><small>Separate with commas. Enter none if there aren&#x27;t any.</small><input type=text id=extra name=extra autocomplete=off></div><button id=check-answers type=submit>Check answers</button></form></div></li></ol><section id=result role=status hidden><h2 id=verdict></h2><p id=summary></p><ul id=checks></ul></section><h2>The function</h2><details><summary>Python for compare_headers</summary><pre id="code-compare_headers">from pathlib import Path
+
+from openpyxl import load_workbook
+
+
+def compare_headers(file: Path, page_headers: list):
+    sheet = load_workbook(file, read_only=True).active
+    in_file = [cell.value for cell in next(sheet.iter_rows(max_row=1))]
+    missing = [h for h in page_headers if h not in in_file]
+    extra = [h for h in in_file if h not in page_headers]
+    return {
+        &quot;match&quot;: in_file == page_headers,
+        &quot;missing&quot;: &quot;, &quot;.join(missing) or &quot;none&quot;,
+        &quot;extra&quot;: &quot;, &quot;.join(extra) or &quot;none&quot;,
+    }
+</pre><button class=quiet type=button data-copy="code-compare_headers">Copy code</button></details></main><script>window.SCENARIO={"fields": [{"id": "match", "label": "Do the headers match?", "type": "bool", "answer": "false", "hint": "Enter true or false."}, {"id": "missing", "label": "On the page but not in the file", "type": "list", "answer": "Backlog", "hint": "Separate with commas. Enter none if there aren't any."}, {"id": "extra", "label": "In the file but not on the page", "type": "list", "answer": "Waiting", "hint": "Separate with commas. Enter none if there aren't any."}], "id": "excel-headers-b"}</script><script src="../fflate.js"></script><script src="../app.js"></script></body></html>

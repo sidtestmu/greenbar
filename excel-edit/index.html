@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow">
+<title>Raise prices in a workbook</title><link rel=icon href="data:,"><link rel=stylesheet href="../style.css"></head>
+<body><main class=sheet><a class=home href="../index.html">All scenarios</a><h1>Raise prices in a workbook</h1><p class=intro>Raise the price of every product in one category. Keep the Notes sheet.</p><nav class=sets aria-label="Data set"><span>The same function should pass with both sets of data.</span><a href="./index.html" aria-current=page>Data set A</a><a href="./b.html">Data set B</a></nav><table class=facts id=facts><tr><th scope=row>Category</th><td>Kitchen</td></tr><tr><th scope=row>Increase</th><td>10%</td></tr></table><h2>What to do</h2><ol class=steps><li>Download the file. <div class=files><a class=btn id="download-price-list-xlsx" href="../files/excel-edit/a/price-list.xlsx" download="price-list.xlsx">Download price-list.xlsx</a></div></li><li>Run <code>raise_prices</code> on it.</li><li>Upload the file the function returned. <div class=field style="margin-top:10px"><label for=upload>Updated .xlsx file</label><input type=file id=upload accept=".xlsx"></div><button id=check-file type=button>Check file</button></li></ol><section id=result role=status hidden><h2 id=verdict></h2><p id=summary></p><ul id=checks></ul></section><h2>The function</h2><details><summary>Python for raise_prices</summary><pre id="code-raise_prices">import tempfile
+from pathlib import Path
+
+from openpyxl import load_workbook
+
+
+def raise_prices(file: Path, category: str, percent: float):
+    book = load_workbook(file)
+    sheet = book[&quot;Prices&quot;]
+    columns = {cell.value: cell.column for cell in sheet[1]}
+    for row in range(2, sheet.max_row + 1):
+        if sheet.cell(row, columns[&quot;category&quot;]).value == category:
+            price = sheet.cell(row, columns[&quot;price&quot;])
+            price.value = round(price.value * (1 + float(percent) / 100), 2)
+    out = Path(tempfile.mkdtemp()) / &quot;price-list-updated.xlsx&quot;
+    book.save(out)
+    return out
+</pre><button class=quiet type=button data-copy="code-raise_prices">Copy code</button></details></main><script>window.SCENARIO={"upload": {"ext": "xlsx", "tables": {"Prices": [["sku", "product", "category", "price"], ["P-100", "Kettle", "Kitchen", "33.0"], ["P-101", "Trowel", "Garden", "12"], ["P-102", "Saucepan", "Kitchen", "49.5"], ["P-103", "Bookend", "Office", "9"], ["P-104", "Hose", "Garden", "26"], ["P-105", "Whisk", "Kitchen", "6.6"], ["P-106", "Planter", "Garden", "18"], ["P-107", "File box", "Office", "14"]], "Notes": [["note"], ["Prices exclude tax"], ["Do not remove this sheet"]]}, "changed": ["price"], "numeric": ["price"]}, "id": "excel-edit-a"}</script><script src="../fflate.js"></script><script src="../app.js"></script></body></html>

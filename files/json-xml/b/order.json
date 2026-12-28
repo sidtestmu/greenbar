@@ -1,0 +1,16 @@
+{
+  "order": "D-118",
+  "zone": "Islands",
+  "parcels": [
+    {
+      "name": "Books",
+      "weight_kg": 2.5,
+      "quantity": 2
+    },
+    {
+      "name": "Lamp",
+      "weight_kg": 1.2,
+      "quantity": 4
+    }
+  ]
+}

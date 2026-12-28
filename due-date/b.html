@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow">
+<title>Work out a due date</title><link rel=icon href="data:,"><link rel=stylesheet href="../style.css"></head>
+<body><main class=sheet><a class=home href="../index.html">All scenarios</a><h1>Work out a due date</h1><p class=intro>Work out the due date. Count business days only: skip Saturdays, Sundays and the holidays listed.</p><nav class=sets aria-label="Data set"><span>The same function should pass with both sets of data.</span><a href="./index.html">Data set A</a><a href="./b.html" aria-current=page>Data set B</a></nav><table class=facts id=facts><tr><th scope=row>Start date</th><td>2027-12-22</td></tr><tr><th scope=row>Business days</th><td>5</td></tr><tr><th scope=row>Holidays</th><td>2027-12-27, 2027-12-28</td></tr></table><h2>What to do</h2><ol class=steps><li>Run <code>add_business_days</code> with the values above.</li><li>Enter what the function returned.<div style="margin-top:14px"><form id=answers novalidate><div class=field><label for=due-date>Due date</label><small>Written as YYYY-MM-DD.</small><input type=text id=due-date name=due-date autocomplete=off></div><button id=check-answers type=submit>Check answers</button></form></div></li></ol><section id=result role=status hidden><h2 id=verdict></h2><p id=summary></p><ul id=checks></ul></section><h2>The function</h2><details><summary>Python for add_business_days</summary><pre id="code-add_business_days">from datetime import date, timedelta
+
+
+def add_business_days(start: str, days: int, holidays: list = []):
+    current = date.fromisoformat(start)
+    remaining = int(days)
+    while remaining &gt; 0:
+        current += timedelta(days=1)
+        if current.weekday() &lt; 5 and current.isoformat() not in holidays:
+            remaining -= 1
+    return {&quot;due_date&quot;: current.isoformat()}
+</pre><button class=quiet type=button data-copy="code-add_business_days">Copy code</button></details></main><script>window.SCENARIO={"fields": [{"id": "due-date", "label": "Due date", "type": "text", "answer": "2027-12-31", "hint": "Written as YYYY-MM-DD."}], "id": "due-date-b"}</script><script src="../fflate.js"></script><script src="../app.js"></script></body></html>

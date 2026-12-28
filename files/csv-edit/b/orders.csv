@@ -1,0 +1,13 @@
+order_id,customer,item,quantity,unit_price,status
+000417,Zoë Müller,Desk lamp,1,4.25,Shipped
+000430,Nguyễn An,"Notebook, A5",2,7.65,Pending
+000443,"O'Brien, Pat",Stapler,3,11.05,Pending
+000456,"Ana ""Nita"" Cruz",Paper tray,4,14.45,Shipped
+000469,José García,Desk lamp,5,17.85,Pending
+000482,Li Wei,"Notebook, A5",1,21.25,Pending
+000495,Chloé Petit,Stapler,2,24.65,Shipped
+000508,Ivan Petrov,Paper tray,3,28.05,Pending
+000521,Noor Aziz,Desk lamp,4,31.45,Pending
+000534,Kai Berg,"Notebook, A5",5,34.85,Shipped
+000547,Uma Shah,Stapler,1,38.25,Pending
+000560,Leo Rossi,Paper tray,2,41.65,Pending

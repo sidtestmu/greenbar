@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow">
+<title>Check an invoice PDF</title><link rel=icon href="data:,"><link rel=stylesheet href="../style.css"></head>
+<body><main class=sheet><a class=home href="../index.html">All scenarios</a><h1>Check an invoice PDF</h1><p class=intro>Check that the PDF shows the same values as this saved record.</p><nav class=sets aria-label="Data set"><span>The same function should pass with both sets of data.</span><a href="./index.html">Data set A</a><a href="./b.html" aria-current=page>Data set B</a></nav><table class=facts id=record><tr><th scope=row>Invoice</th><td>INV-3308</td></tr><tr><th scope=row>Customer</th><td>Bluebell Cafe</td></tr><tr><th scope=row>Issued</th><td>2027-01-18</td></tr><tr><th scope=row>Due</th><td>2027-02-17</td></tr><tr><th scope=row>Total</th><td>1,284.50</td></tr></table><details><summary>Record as JSON</summary><pre id=page-json>{&quot;Invoice&quot;: &quot;INV-3308&quot;, &quot;Customer&quot;: &quot;Bluebell Cafe&quot;, &quot;Issued&quot;: &quot;2027-01-18&quot;, &quot;Due&quot;: &quot;2027-02-17&quot;, &quot;Total&quot;: &quot;1,284.50&quot;}</pre><button class=quiet type=button data-copy=page-json>Copy JSON</button></details><h2>What to do</h2><ol class=steps><li>Download the file. <div class=files><a class=btn id="download-invoice-pdf" href="../files/pdf-check/b/invoice.pdf" download="invoice.pdf">Download invoice.pdf</a></div></li><li>Run <code>check_invoice_pdf</code> on it.</li><li>Enter what the function returned.<div style="margin-top:14px"><form id=answers novalidate><div class=field><label for=matches>Does the PDF match the record?</label><small>Enter true or false.</small><input type=text id=matches name=matches autocomplete=off></div><div class=field><label for=different-fields>Fields that are different</label><small>Separate with commas. Enter none if there aren&#x27;t any.</small><input type=text id=different-fields name=different-fields autocomplete=off></div><button id=check-answers type=submit>Check answers</button></form></div></li></ol><section id=result role=status hidden><h2 id=verdict></h2><p id=summary></p><ul id=checks></ul></section><h2>The function</h2><details><summary>Python for check_invoice_pdf</summary><pre id="code-check_invoice_pdf">from pathlib import Path
+
+from pypdf import PdfReader
+
+
+def check_invoice_pdf(file: Path, record: dict):
+    text = &quot;\n&quot;.join(page.extract_text() for page in PdfReader(file).pages)
+    in_pdf = dict(line.split(&quot;: &quot;, 1) for line in text.splitlines() if &quot;: &quot; in line)
+    different = [
+        name for name, value in record.items()
+        if in_pdf.get(name, &quot;&quot;).strip() != str(value)
+    ]
+    return {
+        &quot;matches&quot;: not different,
+        &quot;different_fields&quot;: &quot;, &quot;.join(different) or &quot;none&quot;,
+    }
+</pre><button class=quiet type=button data-copy="code-check_invoice_pdf">Copy code</button></details></main><script>window.SCENARIO={"fields": [{"id": "matches", "label": "Does the PDF match the record?", "type": "bool", "answer": "false", "hint": "Enter true or false."}, {"id": "different-fields", "label": "Fields that are different", "type": "list", "answer": "Due, Total", "hint": "Separate with commas. Enter none if there aren't any."}], "id": "pdf-check-b"}</script><script src="../fflate.js"></script><script src="../app.js"></script></body></html>

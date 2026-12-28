@@ -1,0 +1,11 @@
+contact_id,first_name,email,date_of_birth,phone
+C001,Ines,ines@example.com,1970-01-10,555-0100
+C002,Karl,karl@example.com,1972-02-11,555-0101
+C003,Dina,dina@example.com,1974-03-12,555-0102
+C004,Paul,paul@example.com,1976-04-13,555-0103
+C005,Rosa,rosa@example.com,1978-05-14,555-0104
+C006,Hugo,hugo@example.com,1980-06-15,555-0105
+C007,Tess,tess@example.com,1982-07-16,555-0106
+C008,Amir,amir@example.com,1984-08-17,555-0107
+C009,Vera,vera@example.com,1986-09-18,555-0108
+C010,Finn,finn@example.com,1988-01-10,555-0109
